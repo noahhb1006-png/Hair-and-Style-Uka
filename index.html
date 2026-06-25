@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Hair & Style Uka — Friseursalon in Wehrheim</title>
+<meta name="description" content="Hair & Style Uka in Wehrheim: Schneiden, Färben, Styling, Pflege und Nageldesign. Jetzt bequem online Termin buchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2420;
+    --cream:#f6f1e8;
+    --cream-2:#efe7d8;
+    --clay:#b5713f;
+    --clay-dark:#8f5631;
+    --gold:#c8a35a;
+    --line: rgba(42,36,32,0.14);
+    --ok:#7a8c6b;
+    --busy:#b5713f;
+    --shadow: 0 20px 50px -25px rgba(42,36,32,0.35);
+    --display: 'Fraunces', serif;
+    --body: 'Jost', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--gold); color:#fff;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,241,232,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
+  .logo{font-family:var(--display); font-size:22px; font-weight:600; letter-spacing:0.3px;}
+  .logo span{color:var(--clay);}
+  nav.links{display:flex; gap:30px; font-size:14px; letter-spacing:0.05em; text-transform:uppercase;}
+  nav.links a{position:relative; padding:4px 0; opacity:0.85;}
+  nav.links a:hover{opacity:1;}
+  nav.links a::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--clay); transition:width .25s ease;}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--ink); color:var(--cream); padding:10px 22px; border-radius:999px;
+    font-size:13px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--clay-dark);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--ink); display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:92vh; display:flex; align-items:center;
+    background:
+      radial-gradient(ellipse at 75% 15%, rgba(200,163,90,0.25), transparent 55%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; right:-10%; top:-15%; width:70%; height:130%;
+    background: conic-gradient(from 200deg at 50% 50%, #e7d3b8, #d9b888, #b5713f, #e7d3b8);
+    opacity:.18; border-radius:48% 52% 60% 40% / 50% 45% 55% 50%;
+    filter:blur(40px);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center; position:relative; z-index:2;}
+  .eyebrow{
+    font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:var(--clay-dark);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--clay-dark);}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(40px,6vw,76px);
+    line-height:1.02; letter-spacing:-0.01em; margin-bottom:24px;
+  }
+  h1 em{font-style:italic; font-weight:500; color:var(--clay);}
+  .hero p.lead{font-size:18px; max-width:480px; opacity:0.82; margin-bottom:34px;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border-radius:999px;
+    font-size:14px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--cream);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--cream);}
+
+  .hero-card{
+    background:var(--ink); color:var(--cream); border-radius:22px; padding:34px;
+    box-shadow:var(--shadow); position:relative;
+  }
+  .hero-card .tag{font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:block;}
+  .hero-card h3{font-family:var(--display); font-size:24px; margin-bottom:12px; font-weight:500;}
+  .hero-card p{font-size:14px; opacity:0.78; margin-bottom:20px;}
+  .hero-card .num{font-family:var(--display); font-size:15px; color:var(--gold);}
+  .hero-card hr{border:none; border-top:1px solid rgba(255,255,255,0.15); margin:20px 0;}
+  .hours-mini{list-style:none; font-size:14px;}
+  .hours-mini li{display:flex; justify-content:space-between; padding:6px 0; opacity:0.85; border-bottom:1px dashed rgba(255,255,255,0.1);}
+  .hours-mini li:last-child{border-bottom:none;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-family:var(--display); font-weight:600; font-size:clamp(32px,4vw,48px); line-height:1.08;}
+  .section-head p{margin-top:18px; opacity:0.75; font-size:16px;}
+
+  /* ---------- SALON / ABOUT ---------- */
+  .salon{background:var(--cream-2);}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:start;}
+  .about-img{
+    aspect-ratio:4/5; border-radius:20px; background:
+    linear-gradient(160deg,#d9b888,#8f5631);
+    position:relative; overflow:hidden; box-shadow:var(--shadow);
+  }
+  .about-img::after{
+    content:"H&S"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-size:54px; color:rgba(255,255,255,0.35); letter-spacing:2px;
+  }
+  .about-text p{margin-bottom:18px; font-size:16px; opacity:0.85;}
+  .about-text strong{color:var(--clay-dark);}
+  .pill-row{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .pill{border:1px solid var(--line); border-radius:999px; padding:10px 18px; font-size:13px; letter-spacing:0.03em;}
+
+  /* ---------- NEWS ---------- */
+  .news-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:18px; padding:32px;
+    display:flex; gap:24px; align-items:flex-start; box-shadow:var(--shadow);
+  }
+  .news-dot{width:46px; height:46px; flex:none; border-radius:50%; background:var(--clay); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:var(--display); font-size:18px;}
+  .news-card h3{font-family:var(--display); font-size:20px; margin-bottom:8px; font-weight:600;}
+  .news-card p{opacity:0.8; font-size:15px;}
+  .news-card a.tel{color:var(--clay-dark); font-weight:500;}
+
+  /* ---------- LEISTUNGEN ---------- */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .service-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:18px; padding:34px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:transparent;}
+  .service-card .ico{
+    width:50px; height:50px; border-radius:14px; background:var(--cream-2); display:flex;
+    align-items:center; justify-content:center; margin-bottom:20px; font-size:22px;
+  }
+  .service-card h3{font-family:var(--display); font-size:19px; margin-bottom:10px; font-weight:600;}
+  .service-card p{font-size:14px; opacity:0.75;}
+
+  /* ---------- BOOKING ---------- */
+  .booking{background:var(--ink); color:var(--cream); position:relative; overflow:hidden;}
+  .booking::before{
+    content:""; position:absolute; left:-15%; top:-25%; width:55%; height:90%;
+    background:radial-gradient(circle, rgba(200,163,90,0.18), transparent 60%);
+  }
+  .booking .section-head h2{color:var(--cream);}
+  .booking .section-head p{color:rgba(246,241,232,0.7);}
+  .booking .eyebrow{color:var(--gold);}
+  .booking .eyebrow::before{background:var(--gold);}
+
+  .book-panel{
+    position:relative; z-index:2; background:rgba(246,241,232,0.04); border:1px solid rgba(246,241,232,0.14);
+    border-radius:22px; padding:38px; backdrop-filter:blur(6px);
+  }
+  .book-steps{display:flex; gap:18px; margin-bottom:30px; flex-wrap:wrap;}
+  .step{flex:1; min-width:140px; background:rgba(246,241,232,0.05); border:1px solid rgba(246,241,232,0.12);
+    border-radius:14px; padding:16px 18px;}
+  .step .stepnum{font-family:var(--display); color:var(--gold); font-size:13px; display:block; margin-bottom:6px;}
+  .step label{display:block; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; opacity:0.65; margin-bottom:10px;}
+  select, input[type=text], input[type=tel], input[type=email]{
+    width:100%; background:rgba(246,241,232,0.08); border:1px solid rgba(246,241,232,0.2); color:var(--cream);
+    border-radius:10px; padding:11px 12px; font-family:var(--body); font-size:14px; appearance:none;
+  }
+  select option{color:#000;}
+  .calendar-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+  .calendar-row h4{font-family:var(--display); font-size:18px; font-weight:500;}
+  .day-nav{display:flex; gap:8px;}
+  .day-nav button{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(246,241,232,0.25); background:transparent;
+    color:var(--cream); cursor:pointer; font-size:16px;
+  }
+  .day-nav button:hover{background:rgba(246,241,232,0.12);}
+  .day-nav button:disabled{opacity:0.3; cursor:not-allowed;}
+
+  .slots-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; margin-bottom:24px;
+  }
+  .slot{
+    border:1px solid rgba(246,241,232,0.2); border-radius:10px; padding:12px 8px; text-align:center;
+    font-size:13.5px; cursor:pointer; background:rgba(246,241,232,0.04); transition:all .2s ease;
+  }
+  .slot:hover{border-color:var(--gold); background:rgba(200,163,90,0.12);}
+  .slot.selected{background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:600;}
+  .slot.taken{
+    background:rgba(181,113,63,0.18); border-color:rgba(181,113,63,0.4); color:rgba(246,241,232,0.4);
+    cursor:not-allowed; text-decoration:line-through;
+  }
+  .slot.taken:hover{border-color:rgba(181,113,63,0.4); background:rgba(181,113,63,0.18);}
+  .closed-note{font-size:14px; opacity:0.65; padding:30px 0; text-align:center;}
+
+  .legend{display:flex; gap:22px; font-size:12.5px; opacity:0.75; margin-bottom:26px; flex-wrap:wrap;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot.free{background:rgba(246,241,232,0.15); border:1px solid rgba(246,241,232,0.3);}
+  .dot.sel{background:var(--gold);}
+  .dot.taken{background:rgba(181,113,63,0.45);}
+
+  .contact-fields{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px;}
+  .contact-fields .full{grid-column:1/-1;}
+  .contact-fields label{display:block; font-size:12px; opacity:0.65; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;}
+
+  .confirm-box{
+    background:rgba(122,140,107,0.16); border:1px solid rgba(122,140,107,0.4); border-radius:14px;
+    padding:20px 22px; margin-top:10px; display:none;
+  }
+  .confirm-box.show{display:block;}
+  .confirm-box h4{font-family:var(--display); margin-bottom:8px; font-size:17px;}
+  .confirm-box p{font-size:14px; opacity:0.85;}
+
+  /* ---------- KONTAKT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .info-card{background:var(--cream); border:1px solid var(--line); border-radius:18px; padding:34px;}
+  .info-card h3{font-family:var(--display); font-size:20px; margin-bottom:18px; font-weight:600;}
+  .info-list{list-style:none;}
+  .info-list li{display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px;}
+  .info-list li:last-child{border-bottom:none;}
+  .info-list .lbl{min-width:80px; opacity:0.55; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; padding-top:2px;}
+  table.hours{width:100%; border-collapse:collapse; font-size:15px;}
+  table.hours td{padding:9px 0; border-bottom:1px solid var(--line);}
+  table.hours td:last-child{text-align:right; font-weight:500;}
+  table.hours tr:last-child td{border-bottom:none;}
+  .map-box{border-radius:18px; overflow:hidden; border:1px solid var(--line); aspect-ratio:1/1;}
+  .map-box iframe{width:100%; height:100%; border:none;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(246,241,232,0.7); padding:60px 0 30px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:40px;}
+  footer h4{color:var(--cream); font-family:var(--display); font-size:17px; margin-bottom:16px; font-weight:500;}
+  footer .logo{color:var(--cream);}
+  footer p{font-size:14px; line-height:1.7;}
+  footer ul{list-style:none; font-size:14px;}
+  footer ul li{margin-bottom:9px;}
+  footer ul a:hover{color:var(--gold);}
+  .foot-bottom{border-top:1px solid rgba(246,241,232,0.12); padding-top:24px; display:flex; justify-content:space-between; font-size:13px; flex-wrap:wrap; gap:10px;}
+  .foot-bottom a:hover{color:var(--gold);}
+
+  /* ---------- IMPRESSUM MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(42,36,32,0.55); backdrop-filter:blur(4px); z-index:200;
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:var(--cream); border-radius:20px; max-width:560px; width:100%; padding:40px;
+    max-height:85vh; overflow:auto; position:relative;
+  }
+  .modal h2{font-family:var(--display); font-size:26px; margin-bottom:20px;}
+  .modal p{font-size:14.5px; margin-bottom:10px; opacity:0.85;}
+  .modal-close{
+    position:absolute; top:18px; right:18px; width:34px; height:34px; border-radius:50%;
+    background:var(--cream-2); border:none; cursor:pointer; font-size:16px;
+  }
+
+  @media (max-width: 900px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .hero-grid, .about-grid, .contact-grid, .foot-grid{grid-template-columns:1fr; gap:40px;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .contact-fields{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+  @media (max-width: 560px){
+    .services-grid{grid-template-columns:1fr;}
+    .navrow{padding:14px 20px;}
+    h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navrow">
+    <a href="#top" class="logo">Hair<span>&</span>Style <span>Uka</span></a>
+    <nav class="links">
+      <a href="#salon">Salon</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#news">Neuigkeiten</a>
+      <a href="#termin">Termin</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#termin" class="nav-cta">Termin buchen</a>
+    <button class="burger" onclick="document.querySelector('nav.links').style.display = document.querySelector('nav.links').style.display==='flex'?'none':'flex'; document.querySelector('nav.links').style.flexDirection='column'; document.querySelector('nav.links').style.position='absolute'; document.querySelector('nav.links').style.top='64px'; document.querySelector('nav.links').style.right='20px'; document.querySelector('nav.links').style.background='var(--cream)'; document.querySelector('nav.links').style.padding='20px 26px'; document.querySelector('nav.links').style.borderRadius='14px'; document.querySelector('nav.links').style.boxShadow='var(--shadow)';">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:50px;">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Friseursalon in Wehrheim</span>
+        <h1>Ihr Haar in <em>guten Händen</em></h1>
+        <p class="lead">Schneiden, Färben, Styling und Pflege mit Leidenschaft und Erfahrung — mitten in Wehrheim, Hauptstr. 1. Persönlich, kompetent, immer für Sie da.</p>
+        <div class="btn-row">
+          <a href="#termin" class="btn btn-primary">Online Termin buchen →</a>
+          <a href="#leistungen" class="btn btn-ghost">Unsere Leistungen</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="tag">Heute geöffnet</span>
+        <h3 id="hero-status">…</h3>
+        <p>Hauptstr. 1, 61273 Wehrheim · Tel. 06081-965517</p>
+        <hr>
+        <ul class="hours-mini">
+          <li><span>Montag</span><span>9:00 – 15:00</span></li>
+          <li><span>Di. – Fr.</span><span>9:00 – 18:00</span></li>
+          <li><span>Samstag</span><span>8:00 – 15:00</span></li>
+          <li><span>Sonntag</span><span>geschlossen</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALON / ÜBER UNS -->
+  <section id="salon" class="salon">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-img"></div>
+        <div>
+          <span class="eyebrow">Unser Salon</span>
+          <h2 style="font-family:var(--display); font-weight:600; font-size:clamp(28px,3.6vw,42px); margin-bottom:24px; line-height:1.1;">Mehr als nur ein Friseurbesuch</h2>
+          <div class="about-text">
+            <p>Bei <strong>Hair & Style Uka</strong> ist Ihr Haar in guten Händen. Denn Haare sind für uns mehr als nur ein Beruf — sie sind Berufung, Motivation und Lifestyle zugleich.</p>
+            <p>In vielen Fällen genügt ein frischer Schnitt — ganz gleich ob klassisch oder topmodisch — um der Person im Spiegel ganz neuen Glanz zu verleihen und Sie richtig aufleben zu lassen.</p>
+            <p>Ihr individueller Style und Ihre Persönlichkeit stehen für uns dabei immer im Mittelpunkt. Unser Team bringt große Leidenschaft und Kompetenz für den Beruf mit — intensive Schulungen und regelmäßige Weiterbildungen gehören für uns selbstverständlich dazu.</p>
+            <p>Höchstes Engagement bei jedem Kunden und exaktes Zuhören sind unser Geheimnis, um gezielt auf Ihre Wünsche eingehen zu können.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Inhaberin: Remigija Uka</span>
+            <span class="pill">Seit Jahren in Wehrheim</span>
+            <span class="pill">Persönliche Beratung</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Aktuelles</span>
+        <h2>Neuigkeiten aus dem Salon</h2>
+        <p>Immer auf dem Laufenden bleiben — neue Gesichter, neue Angebote.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-dot">NEU</div>
+        <div>
+          <h3>Nageldesign jetzt bei uns</h3>
+          <p>Olha Kamaretska bringt eine Vielzahl von Erfahrung und Kreativität mit, um Ihre Nägel zu verschönern. Ab sofort können Sie direkt einen Termin vereinbaren unter Tel.: <a class="tel" href="tel:016093880578">0160 93880578</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen" class="salon">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Leistungen</span>
+        <h2>Spaß an Trends und Styling</h2>
+        <p>Freuen Sie sich auf unser professionelles Team, das große Leidenschaft und Kompetenz mitbringt — mit professioneller Schnitttechnik bringen wir Ihre Vorstellungen in Form.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="ico">✂️</div>
+          <h3>Haarschnitt & Styling</h3>
+          <p>Klassisch oder topmodisch — individuell auf Ihren Typ und Ihre Persönlichkeit abgestimmt.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">🎨</div>
+          <h3>Farbe, Tönung & Strähnen</h3>
+          <p>Von dezenten Akzenten bis zur kompletten Typveränderung — mit hochwertigen Produkten.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">💧</div>
+          <h3>Pflege & Föhnen</h3>
+          <p>Intensive Haarpflege für gesunden Glanz und perfekten Halt für jeden Anlass.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">💅</div>
+          <h3>Nageldesign</h3>
+          <p>Neu im Salon: professionelle Maniküre und Nageldesign mit Olha Kamaretska.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">👰</div>
+          <h3>Festliche Frisuren</h3>
+          <p>Hochzeit, Abiball oder Feier — wir stylen Sie perfekt für besondere Anlässe.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">🛍️</div>
+          <h3>Produkte</h3>
+          <p>Professionelle Haarpflegeprodukte für die Anwendung zu Hause — beraten und ausgewählt von unserem Team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINBUCHUNG -->
+  <section id="termin" class="booking">
+    <div class="wrap" style="position:relative; z-index:2;">
+      <div class="section-head">
+        <span class="eyebrow">Online-Terminkalender</span>
+        <h2>Buchen Sie Ihren Termin</h2>
+        <p>Wählen Sie Datum, Uhrzeit und Leistung — jeder Termin dauert 30 Minuten. Bereits vergebene Slots sind als „belegt“ markiert.</p>
+      </div>
+
+      <div class="book-panel">
+        <div class="book-steps">
+          <div class="step">
+            <span class="stepnum">01</span>
+            <label for="svc">Leistung</label>
+            <select id="svc">
+              <option>Haarschnitt</option>
+              <option>Färben / Tönen</option>
+              <option>Strähnen</option>
+              <option>Styling / Föhnen</option>
+              <option>Nageldesign</option>
+              <option>Festliche Frisur</option>
+              <option>Beratung</option>
+            </select>
+          </div>
+          <div class="step">
+            <span class="stepnum">02</span>
+            <label for="datepick">Datum</label>
+            <input type="text" id="datepick" readonly style="cursor:pointer;">
+          </div>
+          <div class="step">
+            <span class="stepnum">03</span>
+            <label>Gewählte Uhrzeit</label>
+            <div id="selected-time-display" style="font-family:var(--display); font-size:18px; color:var(--gold);">— bitte wählen —</div>
+          </div>
+        </div>
+
+        <div class="calendar-row">
+          <h4 id="cal-daylabel">—</h4>
+          <div class="day-nav">
+            <button id="prevDay" aria-label="Vorheriger Tag">‹</button>
+            <button id="nextDay" aria-label="Nächster Tag">›</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><span class="dot free"></span> Frei</span>
+          <span><span class="dot sel"></span> Ausgewählt</span>
+          <span><span class="dot taken"></span> Belegt</span>
+        </div>
+
+        <div id="slots-area"></div>
+
+        <form id="bookingForm" style="margin-top:10px;">
+          <div class="contact-fields">
+            <div><label>Vorname & Nachname</label><input required type="text" id="b-name" placeholder="Max Mustermann"></div>
+            <div><label>Telefon</label><input required type="tel" id="b-phone" placeholder="0160 ..."></div>
+            <div class="full"><label>E-Mail</label><input required type="email" id="b-email" placeholder="ihre@email.de"></div>
+            <div class="full"><label>Anmerkung (optional)</label><input type="text" id="b-note" placeholder="z.B. Wunsch-Stylistin, besondere Hinweise"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; background:var(--gold); color:var(--ink);">Termin verbindlich buchen</button>
+        </form>
+
+        <div class="confirm-box" id="confirmBox">
+          <h4>✓ Termin gebucht</h4>
+          <p id="confirmText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Kontakt & Anfahrt</span>
+        <h2>Wir freuen uns von Ihnen zu hören</h2>
+        <p>Für Fragen und Terminvereinbarungen erreichen Sie uns telefonisch, per E-Mail oder direkt vor Ort.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-card" style="margin-bottom:24px;">
+            <h3>Adresse & Kontakt</h3>
+            <ul class="info-list">
+              <li><span class="lbl">Salon</span><span>Hair & Style — Remigija Uka</span></li>
+              <li><span class="lbl">Adresse</span><span>Hauptstr. 1, 61273 Wehrheim</span></li>
+              <li><span class="lbl">Telefon</span><span><a href="tel:06081965517">06081&nbsp;-&nbsp;965517</a></span></li>
+              <li><span class="lbl">Telefax</span><span>06081 - 409595</span></li>
+              <li><span class="lbl">E-Mail</span><span><a href="mailto:info@remigija.de">info@remigija.de</a></span></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Öffnungszeiten</h3>
+            <table class="hours">
+              <tr><td>Montag</td><td>9:00 – 15:00 Uhr</td></tr>
+              <tr><td>Dienstag – Freitag</td><td>9:00 – 18:00 Uhr</td></tr>
+              <tr><td>Samstag</td><td>8:00 – 15:00 Uhr</td></tr>
+              <tr><td>Sonntag</td><td>geschlossen</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe loading="lazy" src="https://www.google.com/maps?q=Hauptstr.+1,+61273+Wehrheim&output=embed" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">Hair & Style Uka</a>
+        <p style="margin-top:16px;">Ihr Friseursalon für Haare, Styling und Pflege in Wehrheim. Persönlich, kompetent, immer für Sie da.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#salon">Unser Salon</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#news">Neuigkeiten</a></li>
+          <li><a href="#termin">Termin buchen</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Hauptstr. 1, 61273 Wehrheim</li>
+          <li><a href="tel:06081965517">06081 - 965517</a></li>
+          <li><a href="mailto:info@remigija.de">info@remigija.de</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Hair & Style Uka — Alle Rechte vorbehalten</span>
+      <a href="#" id="impressumLink">Impressum</a>
+    </div>
+  </div>
+</footer>
+
+<!-- IMPRESSUM MODAL -->
+<div class="modal-overlay" id="impressumModal">
+  <div class="modal">
+    <button class="modal-close" id="impressumClose">✕</button>
+    <h2>Impressum</h2>
+    <p><strong>Hair & Style</strong><br>Remigija Uka<br>Hauptstraße 1<br>61273 Wehrheim</p>
+    <p><strong>Kontakt</strong><br>Telefon: 06081-965517<br>E-Mail: info@remigija.de</p>
+    <p><strong>Registereintrag</strong><br>Eintragung im Handelsregister.<br>Handwerkskammer Rhein-Main<br>Registernummer: 4310077</p>
+    <p><strong>Umsatzsteuer-ID</strong><br>00387602212</p>
+    <p><strong>Aufsichtsbehörde</strong><br>Gemeinde Wehrheim<br>06434012</p>
+  </div>
+</div>
+
+<script>
+/* ===== Öffnungszeiten ===== */
+// 0=So,1=Mo,2=Di,3=Mi,4=Do,5=Fr,6=Sa
+const HOURS = {
+  0: null,
+  1: {start:9, end:15},
+  2: {start:9, end:18},
+  3: {start:9, end:18},
+  4: {start:9, end:18},
+  5: {start:9, end:18},
+  6: {start:8, end:15}
+};
+const DAY_NAMES = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+
+let currentDate = new Date();
+currentDate.setHours(0,0,0,0);
+let selectedSlot = null; // "HH:MM"
+
+const STORAGE_KEY = "hairstyle_uka_bookings";
+
+function loadBookings(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveBookings(data){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function dateKey(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function formatDateLabel(d){
+  return d.toLocaleDateString("de-DE", {weekday:"long", day:"2-digit", month:"long", year:"numeric"});
+}
+function genSlotsForDay(d){
+  const hrs = HOURS[d.getDay()];
+  if(!hrs) return [];
+  const slots = [];
+  let h = hrs.start, m = 0;
+  while(h < hrs.end || (h === hrs.end && m === 0 && false)){
+    if(h*60+m >= hrs.end*60) break;
+    slots.push(String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"));
+    m += 30;
+    if(m >= 60){ m = 0; h += 1; }
+  }
+  return slots;
+}
+
+function isPastSlot(d, time){
+  const now = new Date();
+  const [hh,mm] = time.split(":").map(Number);
+  const slotDate = new Date(d);
+  slotDate.setHours(hh, mm, 0, 0);
+  return slotDate < now;
+}
+
+function renderCalendar(){
+  document.getElementById("cal-daylabel").textContent = formatDateLabel(currentDate);
+  document.getElementById("datepick").value = formatDateLabel(currentDate);
+  const area = document.getElementById("slots-area");
+  area.innerHTML = "";
+  const slots = genSlotsForDay(currentDate);
+  const bookings = loadBookings();
+  const key = dateKey(currentDate);
+  const dayBookings = bookings[key] || {};
+
+  if(slots.length === 0){
+    area.innerHTML = '<p class="closed-note">An diesem Tag ('+DAY_NAMES[currentDate.getDay()]+') ist der Salon geschlossen. Bitte wählen Sie einen anderen Tag.</p>';
+    selectedSlot = null;
+    updateSelectedDisplay();
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "slots-grid";
+  slots.forEach(time => {
+    const div = document.createElement("div");
+    const taken = !!dayBookings[time];
+    const past = isPastSlot(currentDate, time);
+    div.className = "slot" + (taken || past ? " taken" : "");
+    div.textContent = time;
+    if(selectedSlot === time && !taken && !past) div.classList.add("selected");
+    if(!taken && !past){
+      div.addEventListener("click", () => {
+        selectedSlot = time;
+        renderCalendar();
+      });
+    }
+    grid.appendChild(div);
+  });
+  area.appendChild(grid);
+  updateSelectedDisplay();
+}
+
+function updateSelectedDisplay(){
+  const el = document.getElementById("selected-time-display");
+  el.textContent = selectedSlot ? (formatDateLabel(currentDate).split(",")[0] + ", " + selectedSlot + " Uhr") : "— bitte wählen —";
+}
+
+document.getElementById("prevDay").addEventListener("click", () => {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(currentDate);
+  d.setDate(d.getDate()-1);
+  if(d < today) return;
+  currentDate = d; selectedSlot = null; renderCalendar();
+});
+document.getElementById("nextDay").addEventListener("click", () => {
+  const d = new Date(currentDate);
+  d.setDate(d.getDate()+1);
+  currentDate = d; selectedSlot = null; renderCalendar();
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!selectedSlot){
+    alert("Bitte wählen Sie zuerst eine freie Uhrzeit aus.");
+    return;
+  }
+  const bookings = loadBookings();
+  const key = dateKey(currentDate);
+  if(!bookings[key]) bookings[key] = {};
+  if(bookings[key][selectedSlot]){
+    alert("Dieser Termin wurde gerade eben belegt. Bitte wählen Sie einen anderen Slot.");
+    renderCalendar();
+    return;
+  }
+  const name = document.getElementById("b-name").value.trim();
+  const phone = document.getElementById("b-phone").value.trim();
+  const email = document.getElementById("b-email").value.trim();
+  const note = document.getElementById("b-note").value.trim();
+  const service = document.getElementById("svc").value;
+
+  bookings[key][selectedSlot] = { name, phone, email, note, service, createdAt: Date.now() };
+  saveBookings(bookings);
+
+  document.getElementById("confirmText").textContent =
+    "Liebe/r " + name + ", Ihr Termin für „" + service + "“ am " + formatDateLabel(currentDate) +
+    " um " + selectedSlot + " Uhr wurde reserviert. Wir freuen uns auf Sie! Bei Fragen erreichen Sie uns unter 06081-965517.";
+  document.getElementById("confirmBox").classList.add("show");
+
+  this.reset();
+  selectedSlot = null;
+  renderCalendar();
+  document.getElementById("confirmBox").scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+/* Hero status (open/closed now) */
+function updateHeroStatus(){
+  const now = new Date();
+  const hrs = HOURS[now.getDay()];
+  const el = document.getElementById("hero-status");
+  if(!hrs){
+    el.textContent = "Heute geschlossen";
+    return;
+  }
+  const curMin = now.getHours()*60 + now.getMinutes();
+  const openMin = hrs.start*60, closeMin = hrs.end*60;
+  if(curMin >= openMin && curMin < closeMin){
+    el.textContent = "Jetzt geöffnet bis " + hrs.end + ":00 Uhr";
+  } else if(curMin < openMin){
+    el.textContent = "Öffnet heute um " + hrs.start + ":00 Uhr";
+  } else {
+    el.textContent = "Heute bereits geschlossen";
+  }
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("impressumLink").addEventListener("click", (e) => {
+  e.preventDefault();
+  document.getElementById("impressumModal").classList.add("show");
+});
+document.getElementById("impressumClose").addEventListener("click", () => {
+  document.getElementById("impressumModal").classList.remove("show");
+});
+document.getElementById("impressumModal").addEventListener("click", (e) => {
+  if(e.target.id === "impressumModal") e.target.classList.remove("show");
+});
+
+updateHeroStatus();
+renderCalendar();
+</script>
+
+</body>
+</html>
